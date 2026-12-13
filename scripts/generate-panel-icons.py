@@ -184,7 +184,7 @@ def main():
                 if entry.startswith("["):
                     loot_rarity[entry] = suffix
 
-    css, out = {}, {"skin": {}, "weapon": {}, "glove": {}, "agent": {}, "music": {}, "pin": {}}
+    css, out = {}, {"skin": {}, "weapon": {}, "glove": {}, "agent": {}}
     missing = []
 
     def icon(path):
@@ -273,29 +273,9 @@ def main():
     for path in sorted(textures):
         if path.startswith(prefix) and path.endswith("_png") and not path.endswith("_square_png"):
             out["character"][path[len(prefix):-len("_png")]] = icon(path)
-    # default gloves and music kit: not in the item lists
+    # default gloves: not in the item lists
     for team in ("ct", "t"):
         out["glove"]["default_" + team] = [icon(f"panorama/images/econ/weapons/base_weapons/{team}_gloves_png"), "common"]
-    out["music"]["default"] = [icon("panorama/images/econ/music_kits/default_png"), "common"]
-
-    # music kits
-    music = {k: v for k, v in merged(items_game, "music_definitions") if isinstance(v, list)}
-    for m in data("music_en.json"):
-        node = music.get(str(m["id"]))
-        inv = get(node, "image_inventory") if node else None
-        token = icon(f"panorama/images/{inv}_png") if inv else None
-        if token is None:
-            missing.append(f"music {m['id']}")
-        out["music"][str(m["id"])] = [token, "rare"]
-
-    # pins and other collectibles
-    for p in data("collectibles_en.json"):
-        item = items.get(str(p["id"]))
-        inv = item_field(item, "image_inventory") if item else None
-        token = icon(f"panorama/images/{inv}_png") if inv else None
-        if token is None:
-            missing.append(f"pin {p['id']}")
-        out["pin"][str(p["id"])] = [token, (item_field(item, "item_rarity") if item else None) or "common"]
 
     vcss = os.path.join(ROOT, "panorama", "styles", "custom_game", "matchdesk", "econ.vcss")
     with open(vcss, "w", encoding="utf-8", newline="\n") as f:

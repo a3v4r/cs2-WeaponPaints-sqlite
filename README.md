@@ -2,7 +2,7 @@
 
 **English** | [Русский](README.ru.md)
 
-Skins, knives, gloves, agents, music kits and pins for CS2 servers on [CounterStrikeSharp](https://github.com/roflmuffin/CounterStrikeSharp).
+Skins, knives, gloves and agents for CS2 servers on [CounterStrikeSharp](https://github.com/roflmuffin/CounterStrikeSharp).
 Fork of [Nereziel/cs2-WeaponPaints](https://github.com/Nereziel/cs2-WeaponPaints), made for LAN tournaments and servers without a web host or MySQL.
 
 ## What is different from the original
@@ -28,13 +28,15 @@ Fork of [Nereziel/cs2-WeaponPaints](https://github.com/Nereziel/cs2-WeaponPaints
 |---|---|
 | `!ws` | skins of the weapon in hand (or the weapon list) |
 | `!skins` | weapon list |
-| `!knife`, `!gloves`, `!agents`, `!music`, `!pin` | the matching menu |
-| `!st` | StatTrak on or off |
+| `!panel` | in-game skin panel: tabs, pictures, mouse clicks; CT, T or both sides; E, R or Esc closes it |
+| `!knife`, `!gloves`, `!agents` | the matching menu |
 | `!wp` | reload your skins from the database |
 | `!site` | address of the skins website (only while it is running) |
 | `!kill` | suicide (`CommandKillEnabled`) |
 
 Command names can be changed in `Additional` (`CommandSkin`, `CommandKnife` and so on).
+
+Skins, knives, gloves and agents change only in warmup, a pause or a tactical timeout, not during a round or its freeze time. Deathmatch and arms race have no such limit.
 
 Server console only, used by the skins website over RCON:
 
@@ -55,7 +57,7 @@ Server console only, used by the skins website over RCON:
 | `ChatPrefix` | `[{lightblue}Server{default}]` | prefix of the plugin's chat messages; empty: the one from `lang` (`wp_prefix`) |
 | `Website` | `auto` | address `!site` shows. `auto`: the skins website on this machine on port 80 (computer name, or the LAN IP for names like `DESKTOP-XXXXX`), shown only while it answers; the in-game menu then loads pictures from it. Any other value is shown as is; empty turns it off |
 | `CmdRefreshCooldownSeconds` | `3` | pause between `!wp` uses |
-| `Additional.*Enabled` | `true` | turn knives, gloves, agents, music, pins, skins, `!wp`, `!kill` on or off |
+| `Additional.*Enabled` | `true` | turn knives, gloves, agents, skins, `!wp`, `!kill` on or off |
 | `Additional.ShowSkinImage` | `true` | pictures in the menu |
 | `Additional.GiveRandomKnife`, `GiveRandomSkin` | `false` | random items for players who chose nothing |
 

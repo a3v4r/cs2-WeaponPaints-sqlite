@@ -10,7 +10,6 @@ namespace WeaponPaints
 {
 	public partial class WeaponPaints
 	{
-		private bool _mvpPlayed;
 		
 		[GameEventHandler]
 		public HookResult OnClientFullConnect(EventPlayerConnectFull @event, GameEventInfo info)
@@ -50,10 +49,6 @@ namespace WeaponPaints
 				{
 					_ = Task.Run(async () => await weaponSync.GetAgentFromDatabase(playerInfo));
 				}
-				if (Config.Additional.MusicEnabled)
-				{
-					_ = Task.Run(async () => await weaponSync.GetMusicFromDatabase(playerInfo));
-				}
 				*/
 			}
 			catch
@@ -82,16 +77,10 @@ namespace WeaponPaints
 				IpAddress = player.IpAddress?.Split(":")[0]
 			};
 
-			Task.Run(async () => 
+			if (Config.Additional.SkinEnabled)
 			{
-				if (WeaponSync != null)
-					await WeaponSync.SyncStatTrakToDatabase(playerInfo);
-
-				if (Config.Additional.SkinEnabled)
-				{
-					GPlayerWeaponsInfo.TryRemove(player.Slot, out _);
-				}
-			});
+				GPlayerWeaponsInfo.TryRemove(player.Slot, out _);
+			}
 
 			if (Config.Additional.KnifeEnabled)
 			{
@@ -104,14 +93,6 @@ namespace WeaponPaints
 			if (Config.Additional.AgentEnabled)
 			{
 				GPlayersAgent.TryRemove(player.Slot, out _);
-			}
-			if (Config.Additional.MusicEnabled)
-			{
-				GPlayersMusic.TryRemove(player.Slot, out _);
-			}
-			if (Config.Additional.PinsEnabled)
-			{
-				GPlayersPin.TryRemove(player.Slot, out _);
 			}
 			
 			_temporaryPlayerWeaponWear.TryRemove(player.Slot, out _);
@@ -148,13 +129,11 @@ namespace WeaponPaints
 			if (pawn == null || !pawn.IsValid)
 				return HookResult.Continue;
 
-			GivePlayerMusicKit(player);
 			GivePlayerAgent(player);
 			Server.NextFrame(() =>
 			{
 				GivePlayerGloves(player);
 			});
-			GivePlayerPin(player);
 
 			return HookResult.Continue;
 		}
@@ -168,42 +147,9 @@ namespace WeaponPaints
 		private HookResult OnRoundStart(EventRoundStart @event, GameEventInfo info)
 		{
 			_gBCommandsAllowed = true;
-			_mvpPlayed = false;
 			return HookResult.Continue;
 		}
 		
-		private HookResult OnRoundMvp(EventRoundMvp @event, GameEventInfo info)
-		{
-			if (_mvpPlayed)
-				return HookResult.Continue;
-			
-			var player = @event.Userid;
-			
-			if (player == null || !player.IsValid || player.IsBot)
-				return HookResult.Continue;
-
-			if (!(GPlayersMusic.TryGetValue(player.Slot, out var musicInfo)
-			      && musicInfo.TryGetValue(player.Team, out var musicId)
-			      && musicId != 0))
-				return HookResult.Continue;
-					
-			@event.Musickitid = musicId;
-			@event.Nomusic = 0;
-			info.DontBroadcast = true;
-			
-			var newEvent = new EventRoundMvp(true)
-			{
-				Userid = player,
-				Musickitid = musicId,
-				Nomusic = 0,
-			};
-
-			_mvpPlayed = true;
-			
-			newEvent.FireEvent(false);
-			return HookResult.Continue;
-		}
-
 		private HookResult OnGiveNamedItemPost(DynamicHook hook)
 		{
 			try
@@ -316,39 +262,6 @@ namespace WeaponPaints
 			return HookResult.Continue;
 		}
 
-		private HookResult OnPlayerDeath(EventPlayerDeath @event, GameEventInfo info)
-		{
-			CCSPlayerController? player = @event.Attacker;
-			CCSPlayerController? victim = @event.Userid;
-
-			if (player is null || !player.IsValid)
-				return HookResult.Continue;
-			
-			if (victim == null || !victim.IsValid || victim == player)
-				return HookResult.Continue;
-			
-			CBasePlayerWeapon? weapon = player.PlayerPawn.Value?.WeaponServices?.ActiveWeapon.Value;
-
-			if (weapon == null) return HookResult.Continue;
-
-			int weaponDefIndex = weapon.AttributeManager.Item.ItemDefinitionIndex;
-
-			if (!HasChangedPaint(player, weaponDefIndex, out var weaponInfo) || weaponInfo == null)
-				return HookResult.Continue;
-				
-			if (!weaponInfo.StatTrak) return HookResult.Continue;
-			
-			weaponInfo.StatTrakCount += 1;
-				
-			CAttributeListSetOrAddAttributeValueByName.Invoke(weapon.AttributeManager.Item.NetworkedDynamicAttributes.Handle, "kill eater", ViewAsFloat((uint)weaponInfo.StatTrakCount));
-			CAttributeListSetOrAddAttributeValueByName.Invoke(weapon.AttributeManager.Item.NetworkedDynamicAttributes.Handle, "kill eater score type", 0);
-				
-			CAttributeListSetOrAddAttributeValueByName.Invoke(weapon.AttributeManager.Item.AttributeList.Handle, "kill eater", ViewAsFloat((uint)weaponInfo.StatTrakCount));
-			CAttributeListSetOrAddAttributeValueByName.Invoke(weapon.AttributeManager.Item.AttributeList.Handle, "kill eater score type", 0);
-
-			return HookResult.Continue;
-		}
-
 		private void RegisterListeners()
 		{
 			RegisterListener<Listeners.OnMapStart>(OnMapStart);
@@ -356,9 +269,7 @@ namespace WeaponPaints
 			RegisterEventHandler<EventPlayerSpawn>(OnPlayerSpawn);
 			RegisterEventHandler<EventRoundStart>(OnRoundStart);
 			RegisterEventHandler<EventRoundEnd>(OnRoundEnd);
-			RegisterEventHandler<EventRoundMvp>(OnRoundMvp);
 			RegisterListener<Listeners.OnEntitySpawned>(OnEntityCreated);
-			RegisterEventHandler<EventPlayerDeath>(OnPlayerDeath);
 
 			if (Config.Additional.ShowSkinImage)
 				RegisterListener<Listeners.OnTick>(OnTick);

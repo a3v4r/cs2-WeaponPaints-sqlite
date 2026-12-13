@@ -11,17 +11,11 @@ namespace WeaponPaints
 		[JsonPropertyName("GloveEnabled")]
 		public bool GloveEnabled { get; set; } = true;
 
-		[JsonPropertyName("MusicEnabled")]
-		public bool MusicEnabled { get; set; } = true;
-
 		[JsonPropertyName("AgentEnabled")]
 		public bool AgentEnabled { get; set; } = true;
 
 		[JsonPropertyName("SkinEnabled")]
 		public bool SkinEnabled { get; set; } = true;
-
-		[JsonPropertyName("PinsEnabled")]
-		public bool PinsEnabled { get; set; } = true;
 
 		[JsonPropertyName("CommandWpEnabled")]
 		public bool CommandWpEnabled { get; set; } = true;
@@ -32,21 +26,12 @@ namespace WeaponPaints
 		[JsonPropertyName("CommandKnife")]
 		public List<string> CommandKnife { get; set; } = ["knife"];
 
-		[JsonPropertyName("CommandMusic")]
-		public List<string> CommandMusic { get; set; } = ["music"];
-		
-		[JsonPropertyName("CommandPin")]
-		public List<string> CommandPin { get; set; } = ["pin", "pins", "coin", "coins"];
-
 		[JsonPropertyName("CommandGlove")]
 		public List<string> CommandGlove { get; set; } = ["gloves"];
 
 		[JsonPropertyName("CommandAgent")]
 		public List<string> CommandAgent { get; set; } = ["agents"];
 		
-		[JsonPropertyName("CommandStattrak")]
-		public List<string> CommandStattrak { get; set; } = ["stattrak", "st"];
-
 		[JsonPropertyName("CommandSkin")]
 		public List<string> CommandSkin { get; set; } = ["ws"];
 

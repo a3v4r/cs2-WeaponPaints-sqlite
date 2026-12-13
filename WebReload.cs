@@ -181,8 +181,6 @@ public partial class WeaponPaints
 		GPlayersKnife.TryRemove(slot, out _);
 		GPlayersGlove.TryRemove(slot, out _);
 		GPlayersAgent.TryRemove(slot, out _);
-		GPlayersMusic.TryRemove(slot, out _);
-		GPlayersPin.TryRemove(slot, out _);
 
 		info.ReplyToCommand($"[WeaponPaints] wp_reload {steamId}: ok");
 
@@ -196,8 +194,6 @@ public partial class WeaponPaints
 				GivePlayerGloves(player);
 				RefreshWeapons(player);
 				GivePlayerAgent(player);
-				GivePlayerMusicKit(player);
-				AddTimer(0.15f, () => GivePlayerPin(player));
 			});
 		});
 	}

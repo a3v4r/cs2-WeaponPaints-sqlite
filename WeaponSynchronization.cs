@@ -29,12 +29,8 @@ internal class WeaponSynchronization
 				GetGloveFromDatabase(player, connection);
 			if (_config.Additional.AgentEnabled)
 				GetAgentFromDatabase(player, connection);
-			if (_config.Additional.MusicEnabled)
-				GetMusicFromDatabase(player, connection);
 			if (_config.Additional.SkinEnabled)
 				GetWeaponPaintsFromDatabase(player, connection);
-			if (_config.Additional.PinsEnabled)
-				GetPinsFromDatabase(player, connection);
 		}
 		catch (Exception ex)
 		{
@@ -165,8 +161,6 @@ internal class WeaponSynchronization
 				float weaponWear = Convert.ToSingle(row.weapon_wear ?? 0f);
 				int weaponSeed = Convert.ToInt32(row.weapon_seed ?? 0);
 				string weaponNameTag = row.weapon_nametag?.ToString() ?? "";
-				bool weaponStatTrak = Convert.ToInt32(row.weapon_stattrak ?? 0) != 0;
-				int weaponStatTrakCount = Convert.ToInt32(row.weapon_stattrak_count ?? 0);
 				
 				CsTeam weaponTeam = Convert.ToInt32(row.weapon_team ?? 0) switch
 				{
@@ -199,8 +193,6 @@ internal class WeaponSynchronization
 					Wear = weaponWear,
 					Nametag = weaponNameTag,
 					KeyChain = keyChainInfo,
-					StatTrak = weaponStatTrak,
-					StatTrakCount = weaponStatTrakCount,
 				};
 
 				for (int i = 0; i <= 4; i++)
@@ -252,86 +244,6 @@ internal class WeaponSynchronization
 		catch (Exception ex)
 		{
 			Utility.Log($"An error occurred in GetWeaponPaintsFromDatabase: {ex.Message}");
-		}
-	}
-
-	private void GetMusicFromDatabase(PlayerInfo? player, IDbConnection connection)
-	{
-		try
-		{
-			if (!_config.Additional.MusicEnabled || string.IsNullOrEmpty(player?.SteamId))
-				return;
-
-			const string query = "SELECT `music_id`, `weapon_team` FROM `wp_player_music` WHERE `steamid` = @steamid ORDER BY `weapon_team` ASC";
-			var rows = connection.Query<dynamic>(query, new { steamid = player.SteamId });
-
-			foreach (var row in rows)
-			{
-				if (row.music_id == null) continue;
-
-				CsTeam weaponTeam = Convert.ToInt32(row.weapon_team) switch
-				{
-					2 => CsTeam.Terrorist,
-					3 => CsTeam.CounterTerrorist,
-					_ => CsTeam.None,
-				};
-
-				var playerMusic = WeaponPaints.GPlayersMusic.GetOrAdd(player.Slot, _ => new ConcurrentDictionary<CsTeam, ushort>());
-
-				if (weaponTeam == CsTeam.None)
-				{
-					playerMusic[CsTeam.Terrorist] = Convert.ToUInt16(row.music_id);
-					playerMusic[CsTeam.CounterTerrorist] = Convert.ToUInt16(row.music_id);
-				}
-				else
-				{
-					playerMusic[weaponTeam] = Convert.ToUInt16(row.music_id);
-				}
-			}
-		}
-		catch (Exception ex)
-		{
-			Utility.Log($"An error occurred in GetMusicFromDatabase: {ex.Message}");
-		}
-	}
-
-	private void GetPinsFromDatabase(PlayerInfo? player, IDbConnection connection)
-	{
-		try
-		{
-			if (string.IsNullOrEmpty(player?.SteamId))
-				return;
-
-			const string query = "SELECT `id`, `weapon_team` FROM `wp_player_pins` WHERE `steamid` = @steamid ORDER BY `weapon_team` ASC";
-			var rows = connection.Query<dynamic>(query, new { steamid = player.SteamId });
-
-			foreach (var row in rows)
-			{
-				if (row.id == null) continue;
-
-				CsTeam weaponTeam = Convert.ToInt32(row.weapon_team) switch
-				{
-					2 => CsTeam.Terrorist,
-					3 => CsTeam.CounterTerrorist,
-					_ => CsTeam.None,
-				};
-
-				var playerPins = WeaponPaints.GPlayersPin.GetOrAdd(player.Slot, _ => new ConcurrentDictionary<CsTeam, ushort>());
-
-				if (weaponTeam == CsTeam.None)
-				{
-					playerPins[CsTeam.Terrorist] = Convert.ToUInt16(row.id);
-					playerPins[CsTeam.CounterTerrorist] = Convert.ToUInt16(row.id);
-				}
-				else
-				{
-					playerPins[weaponTeam] = Convert.ToUInt16(row.id);
-				}
-			}
-		}
-		catch (Exception ex)
-		{
-			Utility.Log($"An error occurred in GetPinsFromDatabase: {ex.Message}");
 		}
 	}
 
@@ -453,104 +365,4 @@ internal class WeaponSynchronization
 		}
 	}
 
-	internal async Task SyncMusicToDatabase(PlayerInfo player, ushort music, CsTeam[] teams)
-	{
-		if (!_config.Additional.MusicEnabled || string.IsNullOrEmpty(player.SteamId)) return;
-
-		string query = _database.GetDbType() == "sqlite"
-			? "INSERT INTO `wp_player_music` (`steamid`, `weapon_team`, `music_id`) VALUES(@steamid, @team, @newMusic) ON CONFLICT(`steamid`, `weapon_team`) DO UPDATE SET `music_id` = @newMusic"
-			: "INSERT INTO `wp_player_music` (`steamid`, `weapon_team`, `music_id`) VALUES(@steamid, @team, @newMusic) ON DUPLICATE KEY UPDATE `music_id` = @newMusic";
-
-		try
-		{
-			using var connection = await _database.GetConnectionAsync();
-			foreach (var team in teams)
-			{
-				await connection.ExecuteAsync(query, new { steamid = player.SteamId, team = (int)team, newMusic = music });
-			}
-		}
-		catch (Exception e)
-		{
-			Utility.Log($"Error syncing music kit to database: {e.Message}");
-		}
-	}
-		
-	internal async Task SyncPinToDatabase(PlayerInfo player, ushort pin, CsTeam[] teams)
-	{
-		if (!_config.Additional.PinsEnabled || string.IsNullOrEmpty(player.SteamId)) return;
-
-		string query = _database.GetDbType() == "sqlite"
-			? "INSERT INTO `wp_player_pins` (`steamid`, `weapon_team`, `id`) VALUES(@steamid, @team, @newPin) ON CONFLICT(`steamid`, `weapon_team`) DO UPDATE SET `id` = @newPin"
-			: "INSERT INTO `wp_player_pins` (`steamid`, `weapon_team`, `id`) VALUES(@steamid, @team, @newPin) ON DUPLICATE KEY UPDATE `id` = @newPin";
-
-		try
-		{
-			using var connection = await _database.GetConnectionAsync();
-			foreach (var team in teams)
-			{
-				await connection.ExecuteAsync(query, new { steamid = player.SteamId, team = (int)team, newPin = pin });
-			}
-		}
-		catch (Exception e)
-		{
-			Utility.Log($"Error syncing pin to database: {e.Message}");
-		}
-	}
-
-	internal async Task SyncStatTrakToDatabase(PlayerInfo player)
-	{
-	    if (WeaponPaints.WeaponSync == null || WeaponPaints.GPlayerWeaponsInfo.IsEmpty) return;
-	    if (string.IsNullOrEmpty(player.SteamId))
-	        return;
-
-	    try
-	    {
-	        using var connection = await _database.GetConnectionAsync();
-			using var transaction = connection.BeginTransaction();
-
-	        if (!WeaponPaints.GPlayerWeaponsInfo.TryGetValue(player.Slot, out var teamWeaponsInfo))
-	            return;
-	        
-	        foreach (var teamInfo in teamWeaponsInfo)
-	        {
-	            var weaponInfos = teamInfo.Value;
-	            var statTrakWeapons = weaponInfos
-		            .ToDictionary(
-			            w => w.Key, 
-			            w => (w.Value.StatTrak, w.Value.StatTrakCount)
-		            );
-
-	            if (statTrakWeapons.Count == 0) continue;
-	            int weaponTeam = (int)teamInfo.Key;
-
-	            foreach (var (defindex, (statTrak, statTrakCount)) in statTrakWeapons)
-	            {
-		            const string query = @"
-					    UPDATE `wp_player_skins` 
-					    SET `weapon_stattrak` = @StatTrak, 
-					        `weapon_stattrak_count` = @StatTrakCount
-					    WHERE `steamid` = @steamid 
-					      AND `weapon_defindex` = @weaponDefIndex
-					      AND `weapon_team` = @weaponTeam";
-
-	                var parameters = new
-	                {
-	                    steamid = player.SteamId,
-	                    weaponDefIndex = defindex,
-	                    StatTrak = statTrak,
-	                    StatTrakCount = statTrakCount,
-	                    weaponTeam
-	                };
-
-	                await connection.ExecuteAsync(query, parameters, transaction);
-	            }
-	        }
-
-	        transaction.Commit();
-	    }
-	    catch (Exception e)
-	    {
-	        Utility.Log($"Error syncing stattrak to database: {e.Message}");
-	    }
-	}
 }

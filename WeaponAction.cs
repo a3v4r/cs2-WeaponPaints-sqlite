@@ -108,17 +108,6 @@ namespace WeaponPaints
 			weapon.FallbackWear = weaponInfo.Wear;
 			CAttributeListSetOrAddAttributeValueByName.Invoke(weapon.AttributeManager.Item.NetworkedDynamicAttributes.Handle, "set item texture prefab", weapon.FallbackPaintKit);
 
-			if (weaponInfo.StatTrak)
-			{			
-				weapon.AttributeManager.Item.EntityQuality = 9;
-
-				CAttributeListSetOrAddAttributeValueByName.Invoke(weapon.AttributeManager.Item.NetworkedDynamicAttributes.Handle, "kill eater", ViewAsFloat((uint)weaponInfo.StatTrakCount));
-				CAttributeListSetOrAddAttributeValueByName.Invoke(weapon.AttributeManager.Item.NetworkedDynamicAttributes.Handle, "kill eater score type", 0);
-				
-				CAttributeListSetOrAddAttributeValueByName.Invoke(weapon.AttributeManager.Item.AttributeList.Handle, "kill eater", ViewAsFloat((uint)weaponInfo.StatTrakCount));
-				CAttributeListSetOrAddAttributeValueByName.Invoke(weapon.AttributeManager.Item.AttributeList.Handle, "kill eater score type", 0);
-			}
-
 			fallbackPaintKit = weapon.FallbackPaintKit;
 
 			if (fallbackPaintKit == 0)
@@ -562,34 +551,6 @@ namespace WeaponPaints
 			}
 		}
 
-		private static void GivePlayerMusicKit(CCSPlayerController player)
-		{
-			if (player.IsBot) return;
-			if (!GPlayersMusic.TryGetValue(player.Slot, out var musicInfo) ||
-			    !musicInfo.TryGetValue(player.Team, out var musicId) || musicId == 0) return;
-			
-			if (player.InventoryServices == null) return;
-
-			player.MusicKitID = musicId;
-			// player.MvpNoMusic = false;
-			player.InventoryServices.MusicID = musicId;
-			Utilities.SetStateChanged(player, "CCSPlayerController", "m_iMusicKitID");
-			// Utilities.SetStateChanged(player, "CCSPlayerController", "m_bMvpNoMusic");
-			Utilities.SetStateChanged(player, "CCSPlayerController", "m_pInventoryServices");
-			// player.MusicKitMVPs = musicId;
-			// Utilities.SetStateChanged(player, "CCSPlayerController", "m_iMusicKitMVPs");
-		}
-
-		private static void GivePlayerPin(CCSPlayerController player)
-		{
-			if (!GPlayersPin.TryGetValue(player.Slot, out var pinInfo) ||
-			    !pinInfo.TryGetValue(player.Team, out var pinId)) return;
-			if (player.InventoryServices == null) return;
-			
-			player.InventoryServices.Rank[5] = pinId > 0 ? (MedalRank_t)pinId : MedalRank_t.MEDAL_RANK_NONE;
-			Utilities.SetStateChanged(player, "CCSPlayerController", "m_pInventoryServices");
-		}
-		
 		private void GiveOnItemPickup(CCSPlayerController player)
 		{
 			var pawn = player.PlayerPawn.Value;
