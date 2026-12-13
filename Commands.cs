@@ -2,6 +2,7 @@
 using CounterStrikeSharp.API;
 using CounterStrikeSharp.API.Core;
 using CounterStrikeSharp.API.Modules.Commands;
+using CounterStrikeSharp.API.Modules.Cvars;
 using CounterStrikeSharp.API.Modules.Menu;
 using CounterStrikeSharp.API.Modules.Timers;
 using CounterStrikeSharp.API.Modules.Utils;
@@ -22,6 +23,29 @@ public partial class WeaponPaints
 
 	// sides the skin panel picked (CT, T or both) for the choice it is making; null for the menus
 	private CsTeam[]? _panelTeams;
+
+	// skins change only in warmup or a pause (tactical, technical, admin's), not in a round, its freeze time
+	// or the end of one; modes without rounds (deathmatch, arms race) have no such limit
+	private CCSGameRulesProxy? _rulesProxy;
+
+	private bool SkinChangeAllowed()
+	{
+		if (ConVar.Find("game_type")?.GetPrimitiveValue<int>() is not 0) return true;
+		if (_rulesProxy is not { IsValid: true })
+			_rulesProxy = Utilities.FindAllEntitiesByDesignerName<CCSGameRulesProxy>("cs_gamerules").FirstOrDefault();
+		if (_rulesProxy?.GameRules is not { } rules) return true;
+		return rules.WarmupPeriod || rules.MatchWaitingForResume || rules.TechnicalTimeOut
+		       || rules.TerroristTimeOutActive || rules.CTTimeOutActive;
+	}
+
+	private const string SkinChangeClosed = "Скины меняются только на разминке и в паузах.";
+
+	private bool SkinChangeBlocked(CCSPlayerController player)
+	{
+		if (SkinChangeAllowed()) return false;
+		player.Print(SkinChangeClosed);
+		return true;
+	}
 
 	private CsTeam[] SelectTeams(CCSPlayerController player) =>
 		_panelTeams ?? (player.TeamNum < 2 ? [CsTeam.Terrorist, CsTeam.CounterTerrorist] : [player.Team]);
@@ -211,7 +235,7 @@ public partial class WeaponPaints
 	// knife menu and skin panel
 	private void SelectKnife(CCSPlayerController player, string knifeKey)
 	{
-		if (!Utility.IsPlayerValid(player)) return;
+		if (!Utility.IsPlayerValid(player) || SkinChangeBlocked(player)) return;
 
 		var playerKnives = GPlayersKnife.GetOrAdd(player.Slot, new ConcurrentDictionary<CsTeam, string>());
 		var teamsToCheck = SelectTeams(player);
@@ -306,7 +330,7 @@ public partial class WeaponPaints
 	// skins menu and skin panel; saved even while dead, applied now if alive
 	private void SelectSkin(CCSPlayerController p, int weaponDefIndex, int paintId, string label)
 	{
-		if (!Utility.IsPlayerValid(p)) return;
+		if (!Utility.IsPlayerValid(p) || SkinChangeBlocked(p)) return;
 
 		p.Print(Localizer["wp_skin_menu_select", label]);
 		var playerSkins = GPlayerWeaponsInfo.GetOrAdd(p.Slot, new ConcurrentDictionary<CsTeam, ConcurrentDictionary<int, WeaponInfo>>());
@@ -479,7 +503,7 @@ public partial class WeaponPaints
 			
 		var handleGloveSelection = (CCSPlayerController? player, ChatMenuOption option) =>
 		{
-			if (!Utility.IsPlayerValid(player) || player is null) return;
+			if (!Utility.IsPlayerValid(player) || player is null || SkinChangeBlocked(player)) return;
 
 			var selectedPaintName = option.Text;
 			
@@ -622,7 +646,7 @@ public partial class WeaponPaints
 	{
 		var handleAgentSelection = (CCSPlayerController? player, ChatMenuOption option) =>
 		{
-			if (!Utility.IsPlayerValid(player) || player is null) return;
+			if (!Utility.IsPlayerValid(player) || player is null || SkinChangeBlocked(player)) return;
 
 			var selectedPaintName = option.Text;
 			// the skin panel may pick an agent for the other side

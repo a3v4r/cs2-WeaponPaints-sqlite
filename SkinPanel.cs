@@ -112,7 +112,7 @@ public partial class WeaponPaints
 		{
 			if (player == null || !Utility.IsPlayerValid(player)) return;
 			if (_panels.ContainsKey(player.Slot)) ClosePanel(player.Slot);
-			else OpenPanel(player);
+			else if (!SkinChangeBlocked(player)) OpenPanel(player);
 		});
 	}
 
@@ -202,6 +202,17 @@ public partial class WeaponPaints
 	private void OnPanelTick()
 	{
 		if (_panels.IsEmpty) return;
+		// warmup or the pause is over: the cursor must not stay on in the round
+		if (!SkinChangeAllowed())
+		{
+			foreach (var slot in _panels.Keys.ToList())
+			{
+				ClosePanel(slot);
+				var owner = Utilities.GetPlayerFromSlot(slot);
+				if (owner is { IsValid: true }) owner.Print(SkinChangeClosed);
+			}
+			return;
+		}
 		foreach (var (slot, state) in _panels)
 		{
 			var player = Utilities.GetPlayerFromSlot(slot);
