@@ -14,9 +14,17 @@ public partial class WeaponPaints
 	// !ws: weapon list, then skins of one weapon
 	private IMenu? _weaponSelectionMenu;
 	private Action<CCSPlayerController, string>? _openWeaponSkins;
+	// item handlers of the menus, used by the skin panel (SkinPanel.cs)
+	private Action<CCSPlayerController?, ChatMenuOption>? _panelGlove, _panelAgent;
 
 	// spectators edit both teams, shown as T
 	private static CsTeam MenuTeam(CCSPlayerController player) => player.TeamNum < 2 ? CsTeam.Terrorist : player.Team;
+
+	// sides the skin panel picked (CT, T or both) for the choice it is making; null for the menus
+	private CsTeam[]? _panelTeams;
+
+	private CsTeam[] SelectTeams(CCSPlayerController player) =>
+		_panelTeams ?? (player.TeamNum < 2 ? [CsTeam.Terrorist, CsTeam.CounterTerrorist] : [player.Team]);
 
 	private static string? DefaultImage(string className) =>
 		SkinsList.FirstOrDefault(s => s["weapon_name"]?.ToString() == className && s["paint"]?.ToString() == "0")?["image"]?.ToString();
@@ -200,6 +208,49 @@ public partial class WeaponPaints
 		}
 	}
 
+	// knife menu and skin panel
+	private void SelectKnife(CCSPlayerController player, string knifeKey)
+	{
+		if (!Utility.IsPlayerValid(player)) return;
+
+		var playerKnives = GPlayersKnife.GetOrAdd(player.Slot, new ConcurrentDictionary<CsTeam, string>());
+		var teamsToCheck = SelectTeams(player);
+		
+		var knifeName = WeaponList.GetValueOrDefault(knifeKey, knifeKey);
+		if (!string.IsNullOrEmpty(Localizer["wp_knife_menu_select"]))
+		{
+			player.Print(Localizer["wp_knife_menu_select", knifeName]);
+		}
+
+		if (!string.IsNullOrEmpty(Localizer["wp_knife_menu_kill"]) && Config.Additional.CommandKillEnabled)
+		{
+			player.Print(Localizer["wp_knife_menu_kill"]);
+		}
+
+		PlayerInfo playerInfo = new PlayerInfo
+		{
+			UserId = player.UserId,
+			Slot = player.Slot,
+			Index = (int)player.Index,
+			SteamId = player.SteamID.ToString(),
+			Name = player.PlayerName,
+			IpAddress = player.IpAddress?.Split(":")[0]
+		};
+		
+		foreach (var team in teamsToCheck)
+		{
+			// Attempt to get the existing knives
+			playerKnives[team] = knifeKey;
+		}
+		
+		// the panel may change only the other side: then the weapons in hand stay as they are
+		if (_gBCommandsAllowed && teamsToCheck.Contains(player.Team) && (LifeState_t)player.LifeState == LifeState_t.LIFE_ALIVE)
+			RefreshWeapons(player);
+
+		if (WeaponSync != null)
+			_ = Task.Run(async () => await WeaponSync.SyncKnifeToDatabase(playerInfo, knifeKey, teamsToCheck));
+	}
+
 	private void SetupKnifeMenu()
 	{
 		if (!Config.Additional.KnifeEnabled || !_gBCommandsAllowed) return;
@@ -214,45 +265,9 @@ public partial class WeaponPaints
 		{
 			if (!Utility.IsPlayerValid(player)) return;
 
-			var playerKnives = GPlayersKnife.GetOrAdd(player.Slot, new ConcurrentDictionary<CsTeam, string>());
-			var teamsToCheck = player.TeamNum < 2 
-				? new[] { CsTeam.Terrorist, CsTeam.CounterTerrorist } 
-				: [player.Team];
-			
-			var knifeName = option.Text;
-			var knifeKey = knivesOnly.FirstOrDefault(x => x.Value == knifeName).Key;
+			var knifeKey = knivesOnly.FirstOrDefault(x => x.Value == option.Text).Key;
 			if (string.IsNullOrEmpty(knifeKey)) return;
-			if (!string.IsNullOrEmpty(Localizer["wp_knife_menu_select"]))
-			{
-				player.Print(Localizer["wp_knife_menu_select", knifeName]);
-			}
-
-			if (!string.IsNullOrEmpty(Localizer["wp_knife_menu_kill"]) && Config.Additional.CommandKillEnabled)
-			{
-				player.Print(Localizer["wp_knife_menu_kill"]);
-			}
-
-			PlayerInfo playerInfo = new PlayerInfo
-			{
-				UserId = player.UserId,
-				Slot = player.Slot,
-				Index = (int)player.Index,
-				SteamId = player.SteamID.ToString(),
-				Name = player.PlayerName,
-				IpAddress = player.IpAddress?.Split(":")[0]
-			};
-			
-			foreach (var team in teamsToCheck)
-			{
-				// Attempt to get the existing knives
-				playerKnives[team] = knifeKey;
-			}
-			
-			if (_gBCommandsAllowed && (LifeState_t)player.LifeState == LifeState_t.LIFE_ALIVE)
-				RefreshWeapons(player);
-
-			if (WeaponSync != null)
-				_ = Task.Run(async () => await WeaponSync.SyncKnifeToDatabase(playerInfo, knifeKey, teamsToCheck));
+			SelectKnife(player, knifeKey);
 		};
 		foreach (var knifePair in knivesOnly)
 		{
@@ -286,6 +301,49 @@ public partial class WeaponPaints
 				}
 			});
 		});
+	}
+
+	// skins menu and skin panel; saved even while dead, applied now if alive
+	private void SelectSkin(CCSPlayerController p, int weaponDefIndex, int paintId, string label)
+	{
+		if (!Utility.IsPlayerValid(p)) return;
+
+		p.Print(Localizer["wp_skin_menu_select", label]);
+		var playerSkins = GPlayerWeaponsInfo.GetOrAdd(p.Slot, new ConcurrentDictionary<CsTeam, ConcurrentDictionary<int, WeaponInfo>>());
+
+		var teamsToCheck = SelectTeams(p);
+
+		foreach (var team in teamsToCheck)
+		{
+			var teamWeapons = playerSkins.GetOrAdd(team, _ => new ConcurrentDictionary<int, WeaponInfo>());
+			var value = teamWeapons.GetOrAdd(weaponDefIndex, _ => new WeaponInfo());
+			value.Paint = paintId;
+			value.Wear = 0.01f;
+			value.Seed = 0;
+		}
+
+		var playerInfo = new PlayerInfo
+		{
+			UserId = p.UserId,
+			Slot = p.Slot,
+			Index = (int)p.Index,
+			SteamId = p.SteamID.ToString(),
+			Name = p.PlayerName,
+			IpAddress = p.IpAddress?.Split(":")[0]
+		};
+
+		if (_gBCommandsAllowed && teamsToCheck.Contains(p.Team) && (LifeState_t)p.LifeState == LifeState_t.LIFE_ALIVE)
+			RefreshWeapons(p);
+
+		if (WeaponSync == null) return;
+		try
+		{
+			_ = Task.Run(async () => await WeaponSync.SyncWeaponPaintsToDatabase(playerInfo));
+		}
+		catch (Exception ex)
+		{
+			Utility.Log($"Error syncing weapon paints: {ex.Message}");
+		}
 	}
 
 	private void SetupSkinsMenu()
@@ -346,49 +404,7 @@ public partial class WeaponPaints
 						AddTimer(2.0f, () => _playerWeaponImage.Remove(p.Slot), TimerFlags.STOP_ON_MAPCHANGE);
 					}
 
-					p.Print(Localizer["wp_skin_menu_select", selectedSkin]);
-					var playerSkins = GPlayerWeaponsInfo.GetOrAdd(p.Slot, new ConcurrentDictionary<CsTeam, ConcurrentDictionary<int, WeaponInfo>>());
-
-					var teamsToCheck = p.TeamNum < 2 
-						? new[] { CsTeam.Terrorist, CsTeam.CounterTerrorist } 
-						: [p.Team];
-
-					foreach (var team in teamsToCheck)
-					{
-						// Ensure there's an entry for the team in playerSkins
-						var teamWeapons = playerSkins.GetOrAdd(team, _ => new ConcurrentDictionary<int, WeaponInfo>());
-
-						// Attempt to get or add the existing WeaponInfo
-						var value = teamWeapons.GetOrAdd(weaponDefIndex, _ => new WeaponInfo());
-
-						// Update the properties of WeaponInfo
-						value.Paint = paintId;
-						value.Wear = 0.01f;
-						value.Seed = 0;
-					}
-
-					var playerInfo = new PlayerInfo
-					{
-						UserId = p.UserId,
-						Slot = p.Slot,
-						Index = (int)p.Index,
-						SteamId = p.SteamID.ToString(),
-						Name = p.PlayerName,
-						IpAddress = p.IpAddress?.Split(":")[0]
-					};
-
-					if (!_gBCommandsAllowed || (LifeState_t)p.LifeState != LifeState_t.LIFE_ALIVE ||
-					    WeaponSync == null) return;
-					RefreshWeapons(player);
-
-					try
-					{
-						_ = Task.Run(async () => await WeaponSync.SyncWeaponPaintsToDatabase(playerInfo));
-					}
-					catch (Exception ex)
-					{
-						Utility.Log($"Error syncing weapon paints: {ex.Message}");
-					}
+					SelectSkin(p, weaponDefIndex, paintId, selectedSkin);
 				}
 			};
 
@@ -468,9 +484,7 @@ public partial class WeaponPaints
 			var selectedPaintName = option.Text;
 			
 			var playerGloves = GPlayersGlove.GetOrAdd(player.Slot, new ConcurrentDictionary<CsTeam, ushort>());
-			var teamsToCheck = player.TeamNum < 2 
-				? new[] { CsTeam.Terrorist, CsTeam.CounterTerrorist } 
-				: [player.Team];
+			var teamsToCheck = SelectTeams(player);
 
 			var selectedGlove = GlovesList.FirstOrDefault(g => g.ContainsKey("paint_name") && g["paint_name"]?.ToString() == selectedPaintName);
 			var image = selectedGlove?["image"]?.ToString() ?? "";
@@ -514,16 +528,17 @@ public partial class WeaponPaints
 					// Update the glove for the player in the specified team
 					playerGloves[team] = (ushort)weaponDefindex;
 
-					// Check if the glove information already exists for the player
-					if (!GPlayerWeaponsInfo[player.Slot][team].ContainsKey(weaponDefindex))
-					{
-						WeaponInfo weaponInfo = new()
-						{
-							Paint = paint
-						};
-						GPlayerWeaponsInfo[player.Slot][team][weaponDefindex] = weaponInfo;
-					}
+					// the paint now, not after the database answers: the gloves are given and the panel redrawn before that
+					var gloveInfo = GPlayerWeaponsInfo[player.Slot][team].GetOrAdd(weaponDefindex, _ => new WeaponInfo());
+					gloveInfo.Paint = paint;
+					gloveInfo.Wear = 0.00f;
+					gloveInfo.Seed = 0;
 				}
+			}
+			else if (_panelTeams != null)
+			{
+				// the skin panel: default gloves only on the sides it picked
+				foreach (var team in teamsToCheck) playerGloves.TryRemove(team, out _);
 			}
 			else
 			{
@@ -556,9 +571,11 @@ public partial class WeaponPaints
 				}
 			});
 				
+			if (!teamsToCheck.Contains(player.Team)) return;
 			AddTimer(0.1f, () => GivePlayerGloves(player));
 			AddTimer(0.25f, () => GivePlayerGloves(player));
 		};
+		_panelGlove = handleGloveSelection;
 
 		// Add weapon options to the weapon selection menu
 		foreach (var glove in GlovesList)
@@ -608,10 +625,12 @@ public partial class WeaponPaints
 			if (!Utility.IsPlayerValid(player) || player is null) return;
 
 			var selectedPaintName = option.Text;
+			// the skin panel may pick an agent for the other side
+			var agentTeam = _panelTeams is [var only] ? (int)only : player.TeamNum;
 			var selectedAgent = AgentsList.FirstOrDefault(g =>
 				g.ContainsKey("agent_name") &&
 				g["agent_name"] != null && g["agent_name"]!.ToString() == selectedPaintName &&
-				g["team"] != null && (int)(g["team"]!) == player.TeamNum);
+				g["team"] != null && (int)(g["team"]!) == agentTeam);
 
 			if (selectedAgent == null) return;
 
@@ -641,7 +660,7 @@ public partial class WeaponPaints
 					player.Print(Localizer["wp_agent_menu_select", selectedPaintName]);
 				}
 
-				if (player.TeamNum == 3)
+				if (agentTeam == 3)
 				{
 					GPlayersAgent.AddOrUpdate(player.Slot,
 						key => (selectedAgent["model"]!.ToString().Equals("null") ? null : selectedAgent["model"]!.ToString(), null),
@@ -664,6 +683,7 @@ public partial class WeaponPaints
 				}
 			};
 		};
+		_panelAgent = handleAgentSelection;
 
 		// Command to open the weapon selection menu for players
 		_config.Additional.CommandAgent.ForEach(c =>

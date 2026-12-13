@@ -59,7 +59,7 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: 8.0.x
+        dotnet-version: 10.0.x
 
     - name: Restore dependencies
       run: dotnet restore
@@ -72,7 +72,7 @@ jobs:
         mkdir -p publish/addons/counterstrikesharp/plugins/WeaponPaints
         mkdir -p publish/addons/counterstrikesharp/gamedata
         
-        cp -r bin/Release/net8.0/* publish/addons/counterstrikesharp/plugins/WeaponPaints/
+        cp -r bin/Release/net10.0/* publish/addons/counterstrikesharp/plugins/WeaponPaints/
         
         # Remove redundant API DLL (it should already be excluded by csproj, but double-check)
         rm -f publish/addons/counterstrikesharp/plugins/WeaponPaints/CounterStrikeSharp.API.dll

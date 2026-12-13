@@ -1,0 +1,843 @@
+<root>
+	<styles>
+		<include src="s2r://panorama/styles/custom_game/matchdesk/skins.vcss_c" />
+		<include src="s2r://panorama/styles/custom_game/matchdesk/econ.vcss_c" />
+	</styles>
+	<Panel class="md-root" hittest="false">
+		<Panel id="shell" class="md-shell">
+			<Panel class="md-header" hittest="false">
+				<Label class="md-header__title" text="ВЫБОР СКИНОВ" hittest="false" />
+				<Label class="md-header__hint" text="E / R / ESC - закрыть" hittest="false" />
+				<Button id="btn_close" class="md-close">
+					<Panel class="md-close__x" hittest="false" />
+				</Button>
+			</Panel>
+			<Panel class="md-tabs">
+				<Panel class="md-tabs__row">
+					<Button id="tab_all" class="md-tab"><Label class="md-tab__text" text="ВСЁ СНАРЯЖЕНИЕ" hittest="false" /></Button>
+					<Button id="tab_knives" class="md-tab"><Label class="md-tab__text" text="НОЖИ" hittest="false" /></Button>
+					<Button id="tab_gloves" class="md-tab"><Label class="md-tab__text" text="ПЕРЧАТКИ" hittest="false" /></Button>
+					<Button id="tab_pistols" class="md-tab"><Label class="md-tab__text" text="ПИСТОЛЕТЫ" hittest="false" /></Button>
+					<Button id="tab_smg" class="md-tab"><Label class="md-tab__text" text="ПИСТОЛЕТЫ-ПУЛЕМЁТЫ" hittest="false" /></Button>
+					<Button id="tab_rifles" class="md-tab"><Label class="md-tab__text" text="ВИНТОВКИ" hittest="false" /></Button>
+					<Button id="tab_other" class="md-tab"><Label class="md-tab__text" text="ПРОЧЕЕ" hittest="false" /></Button>
+					<Button id="tab_agents" class="md-tab"><Label class="md-tab__text" text="АГЕНТЫ" hittest="false" /></Button>
+				</Panel>
+			</Panel>
+			<Panel class="md-bar">
+				<Button id="btn_back" class="md-btn md-back hidden"><Panel class="md-ico md-ico--back" hittest="false" /><Label class="md-btn__text" text="НАЗАД" hittest="false" /></Button>
+				<Label class="md-crumb" text="{s:crumb}" hittest="false" />
+				<Panel class="md-spacer" hittest="false" />
+				<Label class="md-side__label" text="СТОРОНА" hittest="false" />
+				<Panel class="md-seg">
+					<Button id="side_ct" class="md-side"><Label class="md-side__text" text="CT" hittest="false" /></Button>
+					<Button id="side_t" class="md-side"><Label class="md-side__text" text="T" hittest="false" /></Button>
+					<Button id="side_both" class="md-side on"><Label class="md-side__text" text="ОБЕ" hittest="false" /></Button>
+				</Panel>
+				<Button id="btn_sort" class="md-btn md-sort"><Label class="md-btn__text" text="{s:sort}" hittest="false" /><Panel class="md-ico md-ico--down" hittest="false" /></Button>
+				<Button id="btn_prev" class="md-btn md-page hidden"><Panel class="md-ico" hittest="false" /></Button>
+				<Label id="page" class="md-pagelabel hidden" text="{s:page}" hittest="false" />
+				<Button id="btn_next" class="md-btn md-page hidden"><Panel class="md-ico md-ico--next" hittest="false" /></Button>
+			</Panel>
+			<Panel class="md-gridbox">
+				<Panel id="grid" class="md-grid">
+					<Panel class="md-items">
+						<Button id="tile_0" class="md-tile hidden">
+							<Panel id="tile_0_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_0_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_0_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_0_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_0}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_0_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_1" class="md-tile hidden">
+							<Panel id="tile_1_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_1_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_1_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_1_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_1}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_1_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_2" class="md-tile hidden">
+							<Panel id="tile_2_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_2_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_2_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_2_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_2}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_2_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_3" class="md-tile hidden">
+							<Panel id="tile_3_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_3_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_3_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_3_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_3}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_3_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_4" class="md-tile hidden">
+							<Panel id="tile_4_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_4_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_4_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_4_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_4}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_4_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_5" class="md-tile hidden">
+							<Panel id="tile_5_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_5_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_5_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_5_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_5}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_5_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_6" class="md-tile hidden">
+							<Panel id="tile_6_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_6_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_6_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_6_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_6}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_6_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_7" class="md-tile hidden">
+							<Panel id="tile_7_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_7_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_7_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_7_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_7}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_7_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_8" class="md-tile hidden">
+							<Panel id="tile_8_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_8_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_8_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_8_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_8}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_8_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_9" class="md-tile hidden">
+							<Panel id="tile_9_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_9_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_9_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_9_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_9}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_9_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_10" class="md-tile hidden">
+							<Panel id="tile_10_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_10_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_10_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_10_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_10}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_10_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_11" class="md-tile hidden">
+							<Panel id="tile_11_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_11_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_11_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_11_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_11}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_11_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_12" class="md-tile hidden">
+							<Panel id="tile_12_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_12_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_12_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_12_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_12}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_12_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_13" class="md-tile hidden">
+							<Panel id="tile_13_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_13_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_13_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_13_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_13}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_13_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_14" class="md-tile hidden">
+							<Panel id="tile_14_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_14_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_14_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_14_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_14}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_14_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_15" class="md-tile hidden">
+							<Panel id="tile_15_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_15_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_15_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_15_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_15}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_15_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_16" class="md-tile hidden">
+							<Panel id="tile_16_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_16_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_16_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_16_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_16}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_16_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_17" class="md-tile hidden">
+							<Panel id="tile_17_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_17_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_17_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_17_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_17}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_17_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_18" class="md-tile hidden">
+							<Panel id="tile_18_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_18_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_18_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_18_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_18}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_18_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_19" class="md-tile hidden">
+							<Panel id="tile_19_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_19_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_19_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_19_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_19}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_19_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_20" class="md-tile hidden">
+							<Panel id="tile_20_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_20_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_20_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_20_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_20}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_20_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_21" class="md-tile hidden">
+							<Panel id="tile_21_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_21_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_21_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_21_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_21}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_21_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_22" class="md-tile hidden">
+							<Panel id="tile_22_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_22_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_22_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_22_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_22}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_22_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_23" class="md-tile hidden">
+							<Panel id="tile_23_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_23_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_23_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_23_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_23}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_23_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_24" class="md-tile hidden">
+							<Panel id="tile_24_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_24_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_24_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_24_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_24}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_24_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_25" class="md-tile hidden">
+							<Panel id="tile_25_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_25_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_25_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_25_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_25}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_25_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_26" class="md-tile hidden">
+							<Panel id="tile_26_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_26_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_26_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_26_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_26}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_26_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_27" class="md-tile hidden">
+							<Panel id="tile_27_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_27_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_27_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_27_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_27}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_27_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_28" class="md-tile hidden">
+							<Panel id="tile_28_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_28_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_28_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_28_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_28}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_28_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_29" class="md-tile hidden">
+							<Panel id="tile_29_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_29_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_29_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_29_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_29}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_29_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_30" class="md-tile hidden">
+							<Panel id="tile_30_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_30_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_30_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_30_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_30}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_30_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_31" class="md-tile hidden">
+							<Panel id="tile_31_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_31_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_31_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_31_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_31}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_31_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_32" class="md-tile hidden">
+							<Panel id="tile_32_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_32_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_32_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_32_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_32}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_32_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_33" class="md-tile hidden">
+							<Panel id="tile_33_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_33_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_33_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_33_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_33}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_33_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_34" class="md-tile hidden">
+							<Panel id="tile_34_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_34_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_34_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_34_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_34}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_34_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_35" class="md-tile hidden">
+							<Panel id="tile_35_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_35_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_35_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_35_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_35}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_35_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_36" class="md-tile hidden">
+							<Panel id="tile_36_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_36_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_36_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_36_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_36}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_36_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_37" class="md-tile hidden">
+							<Panel id="tile_37_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_37_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_37_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_37_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_37}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_37_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_38" class="md-tile hidden">
+							<Panel id="tile_38_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_38_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_38_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_38_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_38}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_38_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_39" class="md-tile hidden">
+							<Panel id="tile_39_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_39_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_39_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_39_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_39}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_39_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_40" class="md-tile hidden">
+							<Panel id="tile_40_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_40_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_40_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_40_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_40}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_40_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_41" class="md-tile hidden">
+							<Panel id="tile_41_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_41_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_41_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_41_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_41}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_41_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_42" class="md-tile hidden">
+							<Panel id="tile_42_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_42_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_42_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_42_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_42}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_42_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_43" class="md-tile hidden">
+							<Panel id="tile_43_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_43_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_43_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_43_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_43}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_43_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_44" class="md-tile hidden">
+							<Panel id="tile_44_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_44_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_44_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_44_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_44}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_44_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_45" class="md-tile hidden">
+							<Panel id="tile_45_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_45_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_45_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_45_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_45}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_45_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_46" class="md-tile hidden">
+							<Panel id="tile_46_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_46_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_46_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_46_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_46}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_46_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_47" class="md-tile hidden">
+							<Panel id="tile_47_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_47_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_47_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_47_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_47}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_47_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_48" class="md-tile hidden">
+							<Panel id="tile_48_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_48_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_48_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_48_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_48}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_48_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_49" class="md-tile hidden">
+							<Panel id="tile_49_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_49_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_49_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_49_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_49}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_49_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_50" class="md-tile hidden">
+							<Panel id="tile_50_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_50_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_50_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_50_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_50}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_50_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_51" class="md-tile hidden">
+							<Panel id="tile_51_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_51_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_51_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_51_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_51}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_51_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_52" class="md-tile hidden">
+							<Panel id="tile_52_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_52_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_52_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_52_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_52}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_52_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_53" class="md-tile hidden">
+							<Panel id="tile_53_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_53_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_53_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_53_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_53}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_53_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_54" class="md-tile hidden">
+							<Panel id="tile_54_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_54_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_54_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_54_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_54}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_54_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_55" class="md-tile hidden">
+							<Panel id="tile_55_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_55_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_55_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_55_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_55}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_55_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_56" class="md-tile hidden">
+							<Panel id="tile_56_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_56_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_56_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_56_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_56}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_56_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_57" class="md-tile hidden">
+							<Panel id="tile_57_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_57_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_57_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_57_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_57}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_57_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_58" class="md-tile hidden">
+							<Panel id="tile_58_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_58_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_58_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_58_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_58}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_58_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_59" class="md-tile hidden">
+							<Panel id="tile_59_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_59_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_59_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_59_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_59}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_59_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_60" class="md-tile hidden">
+							<Panel id="tile_60_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_60_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_60_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_60_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_60}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_60_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_61" class="md-tile hidden">
+							<Panel id="tile_61_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_61_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_61_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_61_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_61}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_61_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_62" class="md-tile hidden">
+							<Panel id="tile_62_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_62_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_62_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_62_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_62}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_62_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_63" class="md-tile hidden">
+							<Panel id="tile_63_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_63_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_63_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_63_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_63}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_63_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_64" class="md-tile hidden">
+							<Panel id="tile_64_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_64_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_64_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_64_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_64}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_64_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_65" class="md-tile hidden">
+							<Panel id="tile_65_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_65_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_65_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_65_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_65}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_65_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_66" class="md-tile hidden">
+							<Panel id="tile_66_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_66_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_66_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_66_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_66}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_66_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_67" class="md-tile hidden">
+							<Panel id="tile_67_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_67_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_67_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_67_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_67}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_67_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_68" class="md-tile hidden">
+							<Panel id="tile_68_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_68_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_68_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_68_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_68}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_68_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_69" class="md-tile hidden">
+							<Panel id="tile_69_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_69_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_69_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_69_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_69}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_69_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_70" class="md-tile hidden">
+							<Panel id="tile_70_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_70_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_70_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_70_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_70}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_70_sub}" hittest="false" />
+						</Button>
+						<Button id="tile_71" class="md-tile hidden">
+							<Panel id="tile_71_icon" class="md-tile__icon" hittest="false">
+								<Panel class="md-dots" hittest="false">
+									<Panel id="tile_71_ct" class="md-dot md-dot--ct hidden" hittest="false" />
+									<Panel id="tile_71_t" class="md-dot md-dot--t hidden" hittest="false" />
+								</Panel>
+							</Panel>
+							<Panel id="tile_71_bar" class="md-tile__bar" hittest="false" />
+							<Label class="md-tile__name" text="{s:tile_71}" hittest="false" />
+							<Label class="md-tile__sub" text="{s:tile_71_sub}" hittest="false" />
+						</Button>
+					</Panel>
+				</Panel>
+			</Panel>
+			<Label id="status" class="md-status" text="{s:status}" hittest="false" />
+		</Panel>
+	</Panel>
+</root>

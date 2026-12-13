@@ -1,0 +1,478 @@
+/* Skin panel. SkinPanel.cs sets: hidden, on (tab), selected (tile), r-<rarity> (tile bar), i<token> (icon, econ.vcss), rewind (shell). */
+
+.md-root
+{
+	width: 100%;
+	height: 100%;
+}
+
+.md-shell
+{
+	width: 1094px;
+	height: fit-children;
+	horizontal-align: center;
+	vertical-align: center;
+	flow-children: down;
+	padding-bottom: 10px;
+	background-color: #1c232bf2;
+	border: 1px solid #ffffff1f;
+	border-radius: 4px;
+	box-shadow: fill #000000a0 0px 8px 24px 0px;
+}
+
+.md-header
+{
+	width: 100%;
+	height: 44px;
+	background-color: #10151bf2;
+	border-radius: 4px 4px 0px 0px;
+}
+
+.md-header__title
+{
+	horizontal-align: center;
+	vertical-align: center;
+	font-family: Stratum2, "Arial Unicode MS";
+	font-size: 20px;
+	letter-spacing: 3px;
+	color: #6ec1ff;
+}
+
+.md-header__hint
+{
+	horizontal-align: left;
+	vertical-align: center;
+	margin-left: 38px;
+	font-family: Stratum2, "Arial Unicode MS";
+	font-size: 12px;
+	color: #6f7b87;
+}
+
+.md-close
+{
+	width: 44px;
+	height: 44px;
+	horizontal-align: right;
+}
+
+.md-close__x
+{
+	width: 13px;
+	height: 13px;
+	horizontal-align: center;
+	vertical-align: center;
+	background-image: url( "s2r://panorama/images/icons/ui/exit.vsvg" );
+	background-size: 100% 100%;
+	wash-color: #b8c2cc;
+}
+
+.md-close:hover .md-close__x
+{
+	wash-color: #ffffff;
+}
+
+/* the tabs centred: the row is as wide as its tabs */
+.md-tabs
+{
+	width: 100%;
+	height: 38px;
+	background-color: #262e37f2;
+}
+
+.md-tabs__row
+{
+	width: fit-children;
+	height: 38px;
+	horizontal-align: center;
+	vertical-align: center;
+	flow-children: right;
+}
+
+/* as CS2's own menus: no button backgrounds, the one that is on is white with a line under it */
+.md-tab
+{
+	height: 38px;
+	padding: 0px 12px 0px 12px;
+	border-bottom: 2px solid #00000000;
+}
+
+.md-tab.on
+{
+	border-bottom: 2px solid #6ec1ff;
+}
+
+.md-tab__text
+{
+	vertical-align: center;
+	font-family: Stratum2, "Arial Unicode MS";
+	font-size: 13px;
+	font-weight: bold;
+	letter-spacing: 1px;
+	color: #9aa5b0;
+}
+
+.md-tab:hover .md-tab__text,
+.md-tab.on .md-tab__text
+{
+	color: #ffffff;
+}
+
+.md-bar
+{
+	width: 100%;
+	height: 42px;
+	flow-children: right;
+	padding: 0px 38px 0px 38px;
+}
+
+.md-btn
+{
+	height: 26px;
+	vertical-align: center;
+	margin-left: 6px;
+	flow-children: right;
+}
+
+.md-btn:hover .md-btn__text
+{
+	color: #ffffff;
+}
+
+.md-btn:hover .md-ico
+{
+	wash-color: #ffffff;
+}
+
+.md-btn.hidden,
+.md-pagelabel.hidden
+{
+	visibility: collapse;
+}
+
+.md-back
+{
+	margin-left: 0px;
+	margin-right: 14px;
+}
+
+.md-btn__text
+{
+	vertical-align: center;
+	font-family: Stratum2, "Arial Unicode MS";
+	font-size: 13px;
+	font-weight: bold;
+	letter-spacing: 1px;
+	color: #9aa5b0;
+}
+
+/* arrows: CS2's own chevron (it points down), turned left unless told otherwise */
+.md-ico
+{
+	width: 10px;
+	height: 10px;
+	vertical-align: center;
+	background-image: url( "s2r://panorama/images/icons/ui/expand.vsvg" );
+	background-size: 100% 100%;
+	wash-color: #9aa5b0;
+	transform: rotateZ( 90deg );
+}
+
+.md-ico--back
+{
+	margin-right: 7px;
+}
+
+.md-ico--down
+{
+	margin-left: 8px;
+	transform: none;
+}
+
+.md-ico--next
+{
+	transform: rotateZ( -90deg );
+}
+
+.md-page
+{
+	padding: 0px 10px 0px 10px;
+}
+
+/* which side a choice goes to: three with one line under them, the chosen part of it blue */
+.md-side__label
+{
+	vertical-align: center;
+	margin-right: 8px;
+	font-family: Stratum2, "Arial Unicode MS";
+	font-size: 12px;
+	font-weight: bold;
+	letter-spacing: 1px;
+	color: #6f7b87;
+}
+
+.md-seg
+{
+	height: 26px;
+	vertical-align: center;
+	flow-children: right;
+}
+
+.md-side
+{
+	height: 26px;
+	padding: 0px 12px 0px 12px;
+	border-bottom: 2px solid #3a4552;
+}
+
+.md-side__text
+{
+	vertical-align: center;
+	font-family: Stratum2, "Arial Unicode MS";
+	font-size: 13px;
+	font-weight: bold;
+	letter-spacing: 1px;
+	color: #9aa5b0;
+}
+
+.md-side:hover .md-side__text
+{
+	color: #ffffff;
+}
+
+.md-side.on
+{
+	border-bottom: 2px solid #6ec1ff;
+}
+
+.md-side.on .md-side__text
+{
+	color: #ffffff;
+}
+
+.md-sort
+{
+	margin-left: 20px;
+}
+
+.md-crumb
+{
+	vertical-align: center;
+	font-family: Stratum2, "Arial Unicode MS";
+	font-size: 15px;
+	color: #e6ebf0;
+}
+
+.md-spacer
+{
+	width: fill-parent-flow( 1 );
+	height: 1px;
+}
+
+.md-pagelabel
+{
+	vertical-align: center;
+	margin: 0px 6px 0px 12px;
+	font-family: Stratum2, "Arial Unicode MS";
+	font-size: 13px;
+	color: #9aa5b0;
+}
+
+.md-gridbox
+{
+	width: 100%;
+	height: 512px;
+	margin-top: 4px;
+}
+
+/* as CustomHUD's grids, which scroll smoothly in game: no padding or flow on the scroll panel,
+   one items panel in it */
+.md-grid
+{
+	width: 100%;
+	height: 512px;
+	overflow: clip scroll;
+}
+
+/* right-wrap with slack: 6 x 172 = 1032 of 1046, since an exactly full line drops its last tile.
+   31 + the tile's 7 px margin puts the first column on the panel's 38 px edge. */
+.md-items
+{
+	width: 1046px;
+	margin-left: 31px;
+	flow-children: right-wrap;
+}
+
+/* a new list keeps the old scroll offset: the server sets "rewind" for a moment, the items then
+   measure 1px and the offset clamps to the top while the tiles still draw */
+.md-shell.rewind .md-items
+{
+	height: 1px;
+	overflow: squish noclip;
+}
+
+/* always shown, not only while scrolling */
+.md-grid VerticalScrollBar
+{
+	width: 6px;
+	height: 100%;
+	horizontal-align: right;
+	margin: 0px 8px 12px 0px;
+	border-radius: 3px;
+	background-color: #ffffff1a;
+	layout-position: fixed;
+	z-index: 2;
+	opacity: 1;
+	visibility: visible;
+}
+
+.md-grid VerticalScrollBar .ScrollThumb
+{
+	width: 6px;
+	min-height: 32px;
+	border-radius: 3px;
+	background-color: #6ec1ff;
+	opacity: 0.75;
+}
+
+.md-grid VerticalScrollBar:hover .ScrollThumb,
+.md-grid VerticalScrollBar:active .ScrollThumb
+{
+	opacity: 1;
+}
+
+/* sizes as CyberShoke: 158 x 118 picture, 14 px between columns, 170 px per row */
+.md-tile
+{
+	width: 158px;
+	height: 158px;
+	margin: 6px 7px 6px 7px;
+	flow-children: down;
+	background-color: #00000000;
+	border: 1px solid #00000000;
+	transition-property: background-color;
+	transition-duration: 0.08s;
+}
+
+.md-tile:hover
+{
+	background-color: #ffffff14;
+}
+
+.md-tile.selected
+{
+	border: 1px solid #6ec1ff;
+	background-color: #6ec1ff1a;
+}
+
+.md-tile.hidden
+{
+	visibility: collapse;
+}
+
+.md-tile__icon
+{
+	width: 100%;
+	height: 118px;
+	background-color: gradient( linear, 0% 0%, 0% 100%, from( #737b84 ), to( #b3b8bd ) );
+	background-size: contain;
+	background-position: 50% 50%;
+	background-repeat: no-repeat;
+}
+
+/* who has it equipped: the CS2 inventory's radio dots (itemtile.vcss, item-tile__equipped) */
+.md-dots
+{
+	flow-children: right;
+	width: fit-children;
+	height: fit-children;
+	vertical-align: top;
+	horizontal-align: right;
+	margin-top: 10px;
+	margin-right: 5px;
+}
+
+.md-dot
+{
+	width: 16px;
+	height: 16px;
+	vertical-align: center;
+	margin-right: 6px;
+	border-radius: 50%;
+	border: 1px solid white;
+	box-shadow: #00000025 0px 0px 2px 2px;
+	background-color: gradient( radial, 50% 50%, 0% 0%, 25% 25%, from( white ), color-stop( .95, white ), to( #ffffff00 ) );
+	-s2-mix-blend-mode: screen;
+}
+
+.md-dot--ct
+{
+	wash-color: #3281AC;
+}
+
+.md-dot--t
+{
+	wash-color: #b1af2d;
+}
+
+.md-dot.hidden
+{
+	visibility: collapse;
+}
+
+.md-tile__bar
+{
+	width: 100%;
+	height: 3px;
+	background-color: #6f7b87;
+}
+
+.md-tile__bar.r-common { background-color: #b0c3d9; }
+.md-tile__bar.r-uncommon { background-color: #5e98d9; }
+.md-tile__bar.r-rare { background-color: #4b69ff; }
+.md-tile__bar.r-mythical { background-color: #8847ff; }
+.md-tile__bar.r-legendary { background-color: #d32ce6; }
+.md-tile__bar.r-ancient { background-color: #eb4b4b; }
+.md-tile__bar.r-immortal { background-color: #e4ae39; }
+
+.md-tile__name
+{
+	width: 100%;
+	margin: 5px 3px 0px 3px;
+	text-align: center;
+	font-family: Stratum2, "Arial Unicode MS";
+	font-size: 13px;
+	font-weight: bold;
+	color: #e6ebf0;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.md-tile__sub
+{
+	width: 100%;
+	margin: 2px 3px 0px 3px;
+	text-align: center;
+	font-family: Stratum2, "Arial Unicode MS";
+	font-size: 12px;
+	color: #8b96a1;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.md-tile.selected .md-tile__sub
+{
+	color: #6ec1ff;
+}
+
+.md-status.hidden
+{
+	visibility: collapse;
+}
+
+.md-status
+{
+	margin: 2px 38px 0px 38px;
+	font-family: Stratum2, "Arial Unicode MS";
+	font-size: 12px;
+	color: #8b96a1;
+}
