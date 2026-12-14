@@ -23,6 +23,7 @@
     <None Update="lang\**\*.*" CopyToOutputDirectory="PreserveNewest" />
     <None Update="data\**\*.*" CopyToOutputDirectory="PreserveNewest" />
     <None Update="gamedata\*.*" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="client\**\*.*" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

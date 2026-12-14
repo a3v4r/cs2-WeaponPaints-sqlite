@@ -36,6 +36,8 @@ Fork of [Nereziel/cs2-WeaponPaints](https://github.com/Nereziel/cs2-WeaponPaints
 
 Command names can be changed in `Additional` (`CommandSkin`, `CommandKnife` and so on).
 
+The panel's Panorama files are in `client/panorama` of the plugin folder: Matchdesk Player copies them into each player's CS2 (`game\csgo\panorama`). Without Matchdesk, copy them there yourself and restart CS2.
+
 Skins, knives, gloves and agents change only in warmup, a pause or a tactical timeout, not during a round or its freeze time. Deathmatch and arms race have no such limit.
 
 Server console only, used by the skins website over RCON:

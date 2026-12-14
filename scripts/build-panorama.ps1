@@ -7,8 +7,11 @@
     once in Workshop Tools (Create New Addon), which makes:
         <CS2>\content\csgo_addons\matchdesk   sources the compiler reads
         <CS2>\game\csgo_addons\matchdesk      compiled _c files, mounted by -addon and published to Workshop
-    The compiled files are also copied to <CS2>\game\csgo\panorama, so a client on this PC
-    finds the layout without the addon (local testing only).
+    The compiled files are also copied to:
+        client\panorama in this repo   shipped in the release next to the plugin; Matchdesk hands them
+                                       to players' PCs (Matchdesk Player puts them into their CS2)
+        <CS2>\game\csgo\panorama       so the client on this PC finds the layout without the addon
+    Commit client\ after a run: CI has no Workshop Tools and ships what is in the repo.
 #>
 param(
     [string]$Cs2Root = 'C:\Program Files (x86)\Steam\steamapps\common\Counter-Strike Global Offensive',
@@ -22,6 +25,7 @@ $compiler = Join-Path $Cs2Root 'game\bin\win64\resourcecompiler.exe'
 $content = Join-Path $Cs2Root "content\csgo_addons\$Addon"
 $game = Join-Path $Cs2Root "game\csgo_addons\$Addon"
 $client = Join-Path $Cs2Root 'game\csgo'
+$repoClient = Join-Path $PSScriptRoot '..\client'
 
 if (-not (Test-Path $compiler)) { throw "No resourcecompiler.exe at '$compiler'. Install CS2 Workshop Tools in Steam or pass -Cs2Root." }
 if (-not (Test-Path $content)) { throw "No addon folder '$content'. Create the addon '$Addon' in CS2 Workshop Tools first." }
@@ -45,6 +49,10 @@ foreach ($file in $files) {
         continue
     }
     Write-Host "ok   $rel"
+
+    $shipped = Join-Path $repoClient "panorama\$($rel)_c"
+    New-Item -ItemType Directory -Force (Split-Path $shipped) | Out-Null
+    Copy-Item $compiled $shipped -Force
 
     if (-not $SkipClient) {
         $copy = Join-Path $client "panorama\$($rel)_c"
